@@ -53,7 +53,7 @@ A browser tab opens with the app. Practise with a fake-looking profile (0 posts,
 
 1. Open `reports/FakeFinder_Paper_Draft.docx`. Every yellow `[FILL ...]` needs your numbers or names.
 2. Ask your faculty which conference or journal to target. Then copy the text into that venue's template (most IEEE conferences in India use the IEEE two-column template).
-3. Check reference 10: its authors and year still need confirming.
+3. Reference 10 is now complete (Kaushik et al., 2022).
 4. All three members read it once, then submit.
 
 ## 6. Review 3 presentation

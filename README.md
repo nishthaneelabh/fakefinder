@@ -48,6 +48,10 @@ Charts are in `results/figures/`.
 
 Run them with `python scripts/review3_extras.py` after `run_experiments.py`.
 
+## Project website
+
+`docs/index.html` is the project's website, with a live account checker that runs in the browser. To publish it on GitHub Pages: repo **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/docs` → Save**. After a minute it is live at https://nishthaneelabh.github.io/fakefinder/.
+
 ## What's left for the team
 
 See [NEXT_STEPS.md](NEXT_STEPS.md): collect the Indian labels, upload them, re-run the notebook, and fill the paper draft in `reports/`.
@@ -77,6 +81,7 @@ src/fakefinder/
 scripts/run_experiments.py   runs the main experiments and saves tables and charts
 scripts/review3_extras.py    tuning, SHAP case studies, Indian-feature test
 app/streamlit_app.py         web app prototype
+docs/index.html              project website (GitHub Pages)
 notebooks/                   Colab notebook for the review
 data/indian/                 template and labelling guide for the Indian dataset
 results/                     metrics (CSV, JSON) and figures
