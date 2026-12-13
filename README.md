@@ -6,7 +6,7 @@ FakeFinder looks only at an account's public profile numbers (posts, followers, 
 
 Course project: Artificial Intelligence and Machine Learning, Digital Assignment.
 
-## Status (Review 2)
+## Status
 
 | Part | Status |
 |---|---|
@@ -14,7 +14,8 @@ Course project: Artificial Intelligence and Machine Learning, Digital Assignment
 | Feature engineering (ratios, log counts, username digit share) | Done |
 | Five models with SMOTE: LR, Decision Tree, Random Forest, XGBoost, MLP | Done |
 | Evaluation: test split + 5-fold cross-validation, ablations | Done |
-| SHAP explanations (first version) | Done |
+| SHAP explanations: global summary and per-account case studies | Done |
+| Hyperparameter tuning (RF, XGBoost) | Done |
 | Web app prototype (Streamlit) | Done |
 | Indian dataset: collection and labelling (O1) | In progress: template and guide ready |
 | India-specific features (O2) | Code ready, waiting on Indian data |
@@ -39,6 +40,14 @@ Test set = 20% of accounts (239 accounts, 40 fake). CV F1 = mean of 5-fold cross
 
 Charts are in `results/figures/`.
 
+### Review 3 additions
+
+- **Hyperparameter tuning** (40-trial randomized search, 5-fold CV): Random Forest CV F1 0.890 → 0.895, XGBoost 0.897 → 0.905. The tuned XGBoost is the best by cross-validation, so the web app uses it. Test-set F1 is 0.909 and ROC-AUC 0.994. The small test set explains why its test F1 sits below the untuned Random Forest.
+- **SHAP case studies** (`results/figures/case_*.png`): a caught fake, a missed fake and a wrongly flagged real account, each with the features that drove the decision.
+- **Indian-feature test** (O2) and **A/B/C generalization experiment** (O4) run automatically once Indian labels exist.
+
+Run them with `python scripts/review3_extras.py` after `run_experiments.py`.
+
 ## Run it
 
 **Google Colab (easiest):** open `notebooks/FakeFinder_Review2.ipynb` in Colab and choose Runtime > Run all.
@@ -61,12 +70,14 @@ src/fakefinder/
   features.py    derived features and feature sets
   models.py      the five models, each in a SMOTE pipeline
   evaluate.py    scoring, cross-validation, generalization experiment (A/B/C)
-scripts/run_experiments.py   runs everything and saves tables and charts
+scripts/run_experiments.py   runs the main experiments and saves tables and charts
+scripts/review3_extras.py    tuning, SHAP case studies, Indian-feature test
 app/streamlit_app.py         web app prototype
 notebooks/                   Colab notebook for the review
 data/indian/                 template and labelling guide for the Indian dataset
 results/                     metrics (CSV, JSON) and figures
-reports/                     Review 2 progress report
+reports/                     progress reports and paper draft
+docs/                        review presentations
 ```
 
 ## Data and ethics

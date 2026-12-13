@@ -57,11 +57,15 @@ if st.button("Check account", type="primary"):
         sv = sv[1] if isinstance(sv, list) else sv
         sv = sv[:, :, 1] if np.ndim(sv) == 3 else sv
         contrib = pd.Series(sv[0], index=features)
+        # Merge "posts" and "log_posts" etc. into one reason, shown with the raw value.
+        contrib = contrib.groupby(lambda f: f[4:] if f.startswith("log_") else f).sum()
         top = contrib.reindex(contrib.abs().sort_values(ascending=False).index).head(3)
         st.markdown("**Top reasons**")
         for feat, val in top.items():
             direction = "towards fake" if val > 0 else "towards real"
-            st.write(f"- {READABLE.get(feat, feat)} = {X.iloc[0][feat]:.2f}  ->  pushes {direction}")
+            v = X.iloc[0][feat]
+            shown = f"{v:.2f}" if feat in ("follower_following_ratio", "posts_per_follower", "username_digit_share") else f"{v:,.0f}"
+            st.write(f"- {READABLE.get(feat, feat)} = {shown}  ->  pushes {direction}")
     except Exception:
         st.info("Explanations are available for tree models (Random Forest, XGBoost, Decision Tree).")
 
