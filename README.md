@@ -48,6 +48,10 @@ Charts are in `results/figures/`.
 
 Run them with `python scripts/review3_extras.py` after `run_experiments.py`.
 
+## What's left for the team
+
+See [NEXT_STEPS.md](NEXT_STEPS.md): collect the Indian labels, upload them, re-run the notebook, and fill the paper draft in `reports/`.
+
 ## Run it
 
 **Google Colab (easiest):** open `notebooks/FakeFinder_Review2.ipynb` in Colab and choose Runtime > Run all.
