@@ -6,6 +6,8 @@ FakeFinder looks only at an account's public profile numbers (posts, followers, 
 
 Course project: Artificial Intelligence and Machine Learning, Digital Assignment.
 
+Team: Nishtha Neelabh (25BCE5549), Member 2, Member 3.
+
 ## Status
 
 | Part | Status |
