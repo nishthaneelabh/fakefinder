@@ -8,7 +8,7 @@ The full machine learning pipeline is built and tested. Five models are trained 
 
 | Objective | Status |
 |---|---|
-| O1 Indian dataset (1,000+ accounts, kappa ≥ 0.7) | Template, guide and agreement code ready; collection under way |
+| O1 Indian dataset (400 accounts, kappa ≥ 0.7) | Template, guide and agreement code ready; collection under way |
 | O2 India-specific features | Columns defined and loaded; evaluation waits on O1 |
 | O3 Compare five models | **Done** on InstaFake |
 | O4 Generalization experiment A/B/C | Code written and tested; waits on O1 |

@@ -19,7 +19,7 @@ Team: Nishtha Neelabh (25BCE5549), Member 2, Member 3.
 | SHAP explanations: global summary and per-account case studies | Done |
 | Hyperparameter tuning (RF, XGBoost) | Done |
 | Web app prototype (Streamlit) | Done |
-| Indian dataset: collection and labelling (O1) | In progress: template and guide ready |
+| Indian dataset: 400 accounts via screenshots (O1) | In progress: sheet and guide ready |
 | India-specific features (O2) | Code ready, waiting on Indian data |
 | Generalization experiment A/B/C (O4) | Code ready and tested, waiting on Indian data |
 

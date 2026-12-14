@@ -23,10 +23,7 @@ COMMON_COLUMNS = [
     "bio_length", "username_length", "username_digits",
 ]
 # Extra columns only our Indian dataset has (InstaFake does not record them).
-INDIAN_EXTRA_COLUMNS = [
-    "has_external_link", "bio_indian_script", "name_matches_username",
-    "fullname_words",
-]
+INDIAN_EXTRA_COLUMNS = ["has_external_link", "bio_indian_script"]
 LABEL = "is_fake"
 
 INSTAFAKE_RENAME = {
@@ -84,7 +81,7 @@ def load_indian(path=INDIAN_CSV, min_rows=50) -> pd.DataFrame | None:
         return None
     df[LABEL] = (a[keep] == "fake").astype(int)
     for col in COMMON_COLUMNS + INDIAN_EXTRA_COLUMNS:
-        df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0)
+        df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0) if col in df else 0
     df["source"] = "indian"
     return df[COMMON_COLUMNS + INDIAN_EXTRA_COLUMNS + [LABEL, "source"]]
 

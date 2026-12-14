@@ -4,18 +4,15 @@ Everything that can be done with code is done. What's left needs people: the Ind
 
 ## 1. Collect and label the Indian accounts (most important)
 
-This is the research contribution, so nothing else can be finished without it.
+This is the research contribution, so nothing else can be finished without it. Target: **400 accounts, about 135 each**. There's no typing: you take screenshots and sort them into folders.
 
-1. Read `data/indian/LABELLING_GUIDE.md` together (10 minutes).
-2. Make a Google Sheet with the columns in `data/indian/indian_accounts_template.csv` and share it with all three members.
-3. Each member adds about **350 public Indian accounts**, roughly half likely-fake and half real, and fills `label_member_a`.
-4. Each block then gets a second label in `label_member_b`, done separately without looking at the first label:
-   - Member 1's accounts are second-labelled by Member 2
-   - Member 2's accounts by Member 3
-   - Member 3's accounts by Member 1
-5. **Target:** 1,000+ rows. The code works from 50 agreed rows, so run it early to check everything (step 3).
+1. Read `data/indian/LABELLING_GUIDE.md` together (5 minutes).
+2. Each member screenshots about **135 public Indian profiles**, showing the top section with posts, followers, following and bio. Aim for roughly half likely-fake and half real.
+3. Each member sorts their own screenshots into `fake`, `real` and `unsure` folders. That's the first label.
+4. Hand the screenshots, unsorted, to the next member, who sorts them separately. That's the second label.
+5. Zip both sortings and send them to Claude, who fills `data/indian/FakeFinder_Indian_Dataset.xlsx` from the screenshots. Then delete the screenshots.
 
-At about 2 minutes per account, that is roughly 12 hours per person in total. Spread it over a week or two.
+Budget about an hour each. Send the first 20 early so the format can be checked.
 
 ## 2. Put the data on GitHub
 
@@ -63,7 +60,7 @@ Once step 3 has produced results, ask Claude to build the Review 3 deck in the s
 ## Checklist
 
 - [ ] Names and register numbers on all decks and the paper
-- [ ] 1,000+ Indian accounts, two labels each
+- [ ] 400 Indian accounts, two labels each
 - [ ] `indian_accounts.csv` uploaded to GitHub
 - [ ] Notebook run; Table III numbers in hand
 - [ ] App demo practised

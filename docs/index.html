@@ -222,14 +222,14 @@ td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
 </style>
 <section class="band" id="india"><div class="wrap">
   <h2>Next: does a global model work on Indian accounts?</h2>
-  <p class="lead">The team is hand-labelling 1,000+ public Indian accounts, each checked by two people. We then train the same model three ways and test all three on the same unseen Indian accounts.</p>
+  <p class="lead">The team is labelling 400 public Indian accounts by hand, each checked by two people. We then train the same model three ways and test all three on the same unseen Indian accounts.</p>
   <div class="abc">
     <div><b>A</b><h3>Global data only</h3><p>How well existing approaches work on Indian accounts.</p></div>
     <div><b>B</b><h3>Indian data only</h3><p>How far a purely local model gets.</p></div>
     <div><b>C</b><h3>Global + Indian</h3><p>How much adding Indian data helps. The gap between A and C is the main result.</p></div>
   </div>
   <div class="prog">
-    <span>Indian accounts labelled</span><span id="progn">0 of 1,000</span>
+    <span>Indian accounts labelled</span><span id="progn">0 of 400</span>
     <div class="t"><i id="progbar"></i></div>
   </div>
 </div></section>
@@ -327,7 +327,7 @@ $("mtab").innerHTML = RES.map(r=>`<tr><td>${r.m}</td><td>${r.auc.toFixed(3)}</td
 const SH = [["Followers ÷ following",.1486],["Posts (log)",.0821],["Number of posts",.0639],["Followers (log)",.0601],["Followers",.0476],["Following (log)",.0312]];
 $("shapbars").innerHTML = SH.map((s,i)=>`<li class="${i===0?'top':''}"><span>${s[0]}</span><span class="t"><i style="width:${s[1]/SH[0][1]*100}%"></i></span><b>${s[1].toFixed(3)}</b></li>`).join("");
 
-const LABELLED = 0, TARGET = 1000;
+const LABELLED = 0, TARGET = 400;
 $("progn").textContent = `${LABELLED.toLocaleString("en-IN")} of ${TARGET.toLocaleString("en-IN")}`;
 $("progbar").style.width = Math.min(100, LABELLED/TARGET*100) + "%";
 }
